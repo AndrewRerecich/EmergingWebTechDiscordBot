@@ -1,0 +1,182 @@
+This bot uses slash commands to find characters the user is looking for, find comics the user is looking for, or find series the user is looking for. The choices of how to search are varied in that you can search using their ID, Name/Title, characters, comics, or creators. There is also a command to return a random character, comic, event, or series.
+
+-------------------------------------------------------------------------------------------
+
+/random
+
+With this slash command, you choose whether to randomly generate a character, comic, event, or series. It will provide the id, name, description, and provided image of that thing.
+
+So if I say /random type: Character, it will say:
+
+Character ID: 1009368
+Character name: Iron Man
+Description: Wounded, captured and forced to build a weapon by his enemies, billionaire industrialist Tony Stark instead created an advanced suit of armor to save his life and escape captivity. Now with a new outlook on life, Tony uses his money and intelligence to make the world a safer, better place as Iron Man.
+Image: http://i.annihil.us/u/prod/marvel/i/mg/9/c0/527bb7b37ff55.jpg
+
+-------------------------------------------------------------------------------------------
+
+/searchcharacterbyid
+
+To search for a character this way, you must input the id (a seven digit number) into the argument line. Unfortunately, Marvel's API does not contain a concise list of ids for each character, so you must know which character has which randomly selected id number. It returns id, name, description, and image of the character.
+
+An example is if I say /searchcharacterbyid id: 1009718, I get:
+
+Character ID: 1009718
+Character name: Wolverine
+Description: Born with super-human senses and the power to heal from almost any wound, Wolverine was captured by a secret Canadian organization and given an unbreakable skeleton and claws. Treated like an animal, it took years for him to control himself. Now, he's a premiere member of both the X-Men and the Avengers.
+Image: http://i.annihil.us/u/prod/marvel/i/mg/2/60/537bcaef0f6cf.jpg
+
+-------------------------------------------------------------------------------------------
+
+/searchcharacters
+
+This is used to search characters by the first part of their name. One cannot search "man" and expect Iron Man and Spider-Man. When you type in a word, name, or phrase, you will either receive the first 20 names and ids (as that is the default limit on lists of objects in the API); all the names and ids if there are less than 20; id, name, description, and image of the character if there is only one, or a message saying there are no characters with that name.
+
+Example: /searchcharacters character: Iron
+
+We got multiple results for a character starting with that name
+
+They are:
+
+Iron Cross Army 1011379
+Iron Fist (Bei Bang-Wen) 1011318
+Iron Fist (Danny Rand) 1009367
+Iron Fist (Orson Randall) 1010888
+Iron Fist (Quan Yaozu) 1011413
+Iron Fist (USM) 1016839
+Iron Fist (Wu Ao-Shi) 1011412
+Iron Lad 1010704
+Iron Man 1009368
+Iron Man (Iron Man 3 - The Official Game) 1017320
+Iron Man (LEGO Marvel Super Heroes) 1017294
+Iron Man (Marvel Heroes) 1017310
+Iron Man (Marvel War of Heroes) 1017326
+Iron Man (Ultimate) 1010935
+Iron Man/Tony Stark (MAA) 1017104
+Iron Monger 1009371
+Iron Patriot 1009487
+Iron Patriot (James Rhodes) 1009538
+Ironclad 1010844
+Ironheart (Riri Williams) 1017831
+
+-------------------------------------------------------------------------------------------
+
+/searchclosestcharacter
+
+This will return the id, name, description, and image of the character that is closest to the name provided
+
+Example: /searchclosestcharacter character: Iron M
+
+Character ID: 1009368
+Character name: Iron Man
+Description: Wounded, captured and forced to build a weapon by his enemies, billionaire industrialist Tony Stark instead created an advanced suit of armor to save his life and escape captivity. Now with a new outlook on life, Tony uses his money and intelligence to make the world a safer, better place as Iron Man.
+Image: http://i.annihil.us/u/prod/marvel/i/mg/9/c0/527bb7b37ff55.jpg
+
+-------------------------------------------------------------------------------------------
+
+/searchcomicbycharacter
+
+Enter both a comic name and character name, and the program will return if that character is in the closest comic title. Unfortunately you cannot include special characters as it messes with the API format.
+
+Example: /searchcomicbycharacter comic: Avengers Academy character: Iron Man
+
+No, Iron Man is not in the comic Avengers Academy: Marvel’s Voices Infinity Comic (2024) #60
+
+
+-------------------------------------------------------------------------------------------
+
+/searchcomicbycreator
+
+Enter both a comic name and creator name, and the program will return if that creator worked on the closest comic title. Unfortunately you cannot include special characters as it messes with the API format.
+
+Example: /searchcomicbycreator comic: Avengers Academy creator: Ruth Redmond
+
+No, Ruth Redmond is not in the comic Avengers Academy: Marvel’s Voices Infinity Comic (2024) #60
+
+-------------------------------------------------------------------------------------------
+
+/searchcomicbyid
+
+To search for a comic this way, you must input the id (a five digit number) into the argument line. Unfortunately, Marvel's API does not contain a concise list of ids for each comic, so you must know which comic has which randomly selected id number. It returns id, name, description, and image of the comic.
+
+An example is if I say /searchcomicbyid id: 98015, I get:
+
+Comic ID: 98015
+Comic title: S.W.O.R.D. (2020) #9 (Variant)
+Description: THE SHI'AR IMPERIAL GUARD VS… THE LEGION?! With Abigail Brand's attention divided between two S.W.O.R.D. stations, all ORCHIS needs is to pick their moment to strike. Meanwhile, the Shi'ar Empress Xandra is making her first formal visit to the Lake Hellas Diplomatic Ring...and stepping into the gunsights of the all-new LETHAL LEGION!
+Image: http://i.annihil.us/u/prod/marvel/i/mg/6/a0/616de589ab181.jpg
+
+-------------------------------------------------------------------------------------------
+
+/searchcomics
+
+This is used to search comics by the first part of their title. You cannot us special characaters so unfortunately its usage is quite limited. It will also search the top 20 comics and return the titles and ids, and information if there is only 1.
+
+Example: /searchcharacters character: Avengers
+
+We got multiple results for a comic starting with that title
+
+The first 20 are:
+
+AVENGERS BY JOHNS & COIPEL OMNIBUS DAVID FINCH COVER (Hardcover) 67798
+AVENGERS BY JED MACKAY VOL. 5: MASTERS OF EVIL (Trade Paperback) 118981
+Avengers (2023) #33 127592
+Avengers (2023) #33 (Variant) 130470
+Avengers (2023) #33 (Variant) 130471
+AVENGERS EPIC COLLECTION: TIMESLIDE (Trade Paperback) 128323
+Avengers (2023) #32 127591
+Avengers (2023) #32 (Variant) 132345
+Avengers (2023) #32 (Variant) 133152
+Avengers (2023) #31 (Variant) 132009
+Avengers (2023) #31 (Variant) 130588
+Avengers (2023) #31 (Variant) 130587
+Avengers (2023) #31 (Variant) 133541
+Avengers (2023) #31 (Variant) 132008
+Avengers (2023) #31 127590
+Avengers Academy: Marvel’s Voices Infinity Comic (2024) #60 121597
+Avengers Academy: Marvel’s Voices Infinity Comic (2024) #59 121596
+Avengers (2023) #30 (Variant) 127173
+Avengers (2023) #30 119379
+Avengers Academy: Marvel’s Voices Infinity Comic (2024) #58 121595
+
+-------------------------------------------------------------------------------------------
+
+/searchseriesbycharacter
+
+Enter both a series name and character name, and the program will return if that character is in the closest series title. Unfortunately you cannot include special characters as it messes with the API format.
+
+Example: /searchseriesbycharacter series: Giant-Size Werewolf by Night character: Wolverine
+
+No, Wolverine is not in the series Giant-Size Werewolf by Night
+
+-------------------------------------------------------------------------------------------
+
+/searchseriesbycomic
+
+Enter both a series name and comic title, and the program will return if that comic is in the closest series title. Unfortunately you cannot include special characters as it messes with the API format.
+
+Example: /searchseriesbycomic series: Giant-Size Werewolf by Night comic: Avengers
+
+No, Avengers is not in the series Giant-Size Werewolf by Night (1974)
+
+-------------------------------------------------------------------------------------------
+
+/searchseriesbycreator
+
+Enter both a series name and creator name, and the program will return if that creator worked on the closest series title. Unfortunately you cannot include special characters as it messes with the API format.
+
+Example: /searchseriesbycreator series: Giant-Size Werewolf by Night creator: Ruth Redmond
+
+No, Ruth Redmond did not work on the series Giant-Size Werewolf by Night
+
+
+
+
+
+
+
+
+
+
+
+
