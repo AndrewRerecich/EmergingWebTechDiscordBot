@@ -4,13 +4,8 @@ const crypto = require('crypto');
 const { SlashCommandBuilder } = require('discord.js');
 const axios = require('axios');
 
-// mythical.explorer@outlook.com
-//const publicKey = '17fc238757d2705995e35fcde234c8ae'
-//const privateKey = '1cc59ade011405d75a24151609538b21a2399e55'
-
-//andrew.rerecich@mohawkcollege.ca
-const publicKey = '044802c8d4b775572d89f8c6365a2087';
-const privateKey = '6e05dcbb0f7ad7e9408ca0a03b8b5f30f9b3cec7';
+const publicKey = '';
+const privateKey = '';
 const timestamp = new Date().getTime();
 const passtohash = `${timestamp}${privateKey}${publicKey}`;
 const hash = crypto.createHash('md5').update(passtohash).digest('hex');
